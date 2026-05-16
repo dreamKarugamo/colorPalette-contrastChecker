@@ -1,0 +1,210 @@
+:root {
+  --bg-app: #0d0e12;
+  --bg-card: #161920;
+  --border-color: #262b38;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --color-pass: #10b981;
+  --color-fail: #ef4444;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.app-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.app-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+}
+
+.app-subtitle {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* コントロールパネル */
+.control-panel {
+  display: flex;
+  gap: 16px;
+  background-color: var(--card-bg);
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.input-group input {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #3b82f6;
+}
+
+/* ディスプレイパネル */
+.display-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .display-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* プレビューボックス */
+.preview-box {
+  padding: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.preview-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 16px 0;
+  opacity: 0.6;
+}
+
+.preview-text-large {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+}
+
+.preview-text-normal {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.error-message {
+  margin-top: 16px;
+  color: var(--color-fail);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+/* 結果ダッシュボード */
+.result-dashboard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ratio-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.ratio-value {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.ratio-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.criterion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.criterion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.criterion-name {
+  font-size: 0.95rem;
+}
+
+.criterion-name small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  min-width: 48px;
+  text-align: center;
+}
+
+.status-badge.pass {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--color-pass);
+  border: 1px solid var(--color-pass);
+}
+
+.status-badge.fail {
+  background-color: rgba(239, 68, 104, 0.15);
+  color: var(--color-fail);
+  border: 1px solid var(--color-fail);
+}
